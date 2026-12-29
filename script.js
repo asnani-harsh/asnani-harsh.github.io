@@ -1,4 +1,4 @@
-const API_BASE_URL = (window.PORTFOLIO_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+const API_BASE_URL = (window.PORTFOLIO_API_URL || "https://harsh-asnani-portfolio-backend.onrender.com").replace(/\/+$/, "");
 
 const chatPanel = document.querySelector("#chat-panel");
 const chatForm = document.querySelector("#chat-form");
