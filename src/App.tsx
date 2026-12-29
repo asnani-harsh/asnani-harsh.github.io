@@ -15,8 +15,10 @@ import {
   Moon,
   Send,
   ShieldCheck,
+  Snowflake,
   Sparkles,
   Sun,
+  Wind,
   Workflow,
   Zap,
   type LucideIcon,
@@ -36,6 +38,12 @@ type ChatMessage = {
   id: number;
   role: "assistant" | "user";
   text: string;
+};
+type SnowGust = {
+  id: number;
+  x: number;
+  y: number;
+  direction: -1 | 1;
 };
 type Project = {
   label: string;
@@ -246,8 +254,10 @@ function InteractiveSnowfall({
   reduceMotion: boolean;
 }) {
   const [wind, setWind] = useState<[number, number]>(DEFAULT_SNOW_WIND);
+  const [gusts, setGusts] = useState<SnowGust[]>([]);
   const lastPointerX = useRef<number | null>(null);
   const lastWindUpdate = useRef(0);
+  const nextGustId = useRef(0);
   const windResetTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -263,11 +273,20 @@ function InteractiveSnowfall({
 
       const deltaX = event.clientX - previousX;
       const now = performance.now();
-      if (Math.abs(deltaX) < 2 || now - lastWindUpdate.current < 40) return;
+      if (Math.abs(deltaX) < 2 || now - lastWindUpdate.current < 75) return;
 
       lastWindUpdate.current = now;
-      const gust = Math.max(-1.25, Math.min(1.25, deltaX * 0.08));
+      const gust = Math.max(-3.5, Math.min(3.5, deltaX * 0.16));
       setWind([DEFAULT_SNOW_WIND[0] + gust, DEFAULT_SNOW_WIND[1] + gust]);
+      setGusts((current) => [
+        ...current.slice(-7),
+        {
+          id: nextGustId.current++,
+          x: event.clientX,
+          y: event.clientY,
+          direction: deltaX > 0 ? 1 : -1,
+        },
+      ]);
 
       if (windResetTimeout.current !== null) {
         clearTimeout(windResetTimeout.current);
@@ -275,7 +294,7 @@ function InteractiveSnowfall({
       windResetTimeout.current = setTimeout(() => {
         setWind(DEFAULT_SNOW_WIND);
         windResetTimeout.current = null;
-      }, 700);
+      }, 1000);
     }
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -291,23 +310,52 @@ function InteractiveSnowfall({
   if (reduceMotion) return null;
 
   return (
-    <Snowfall
-      color={theme === "dark" ? "#e4ece4" : "#748275"}
-      snowflakeCount={38}
-      speed={[0.45, 1.4]}
-      wind={wind}
-      changeFrequency={50}
-      radius={[0.5, 1.5]}
-      opacity={[0.18, 0.45]}
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 0,
-        width: "100vw",
-        height: "100vh",
-        pointerEvents: "none",
-      }}
-    />
+    <>
+      <Snowfall
+        color={theme === "dark" ? "#e4ece4" : "#748275"}
+        snowflakeCount={gusts.length > 0 ? 55 : 38}
+        speed={gusts.length > 0 ? [0.8, 2.4] : [0.45, 1.4]}
+        wind={wind}
+        changeFrequency={8}
+        radius={[0.5, 1.5]}
+        opacity={[0.18, 0.45]}
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 0,
+          width: "100vw",
+          height: "100vh",
+          pointerEvents: "none",
+        }}
+      />
+      <AnimatePresence>
+        {gusts.map((gust) => (
+          <motion.div
+            key={gust.id}
+            aria-hidden="true"
+            className="pointer-events-none fixed z-20 flex items-center gap-1 text-[var(--snow)]"
+            data-testid="snow-gust"
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{
+              opacity: [0, 0.8, 0],
+              scale: [0.6, 1, 0.8],
+              x: gust.direction * 90,
+              y: -24,
+              rotate: gust.direction * 160,
+            }}
+            transition={{ duration: 0.75, ease: "easeOut" }}
+            onAnimationComplete={() => {
+              setGusts((current) => current.filter(({ id }) => id !== gust.id));
+            }}
+            style={{ left: gust.x, top: gust.y }}
+          >
+            <Snowflake size={11} aria-hidden="true" />
+            <Snowflake size={17} aria-hidden="true" />
+            <Snowflake size={9} aria-hidden="true" />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </>
   );
 }
 
@@ -381,6 +429,10 @@ function App() {
             <div className="mt-10 flex items-center gap-3 text-sm text-[var(--muted)]">
               <span className="h-px w-8 bg-lime-600" />
               Platform engineering · AI systems · Cloud
+            </div>
+            <div className="mt-3 flex items-center gap-2 text-xs text-[var(--muted)]">
+              <Wind size={14} aria-hidden="true" />
+              Move your cursor or swipe to stir the snow
             </div>
 
             <div className="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-[var(--line)] pt-5">
