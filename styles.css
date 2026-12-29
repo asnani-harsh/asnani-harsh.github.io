@@ -172,7 +172,7 @@ textarea:focus-visible {
 .eyebrow {
   margin: 0;
   color: #737b74;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.17em;
 }
@@ -220,7 +220,7 @@ h1 span {
   max-width: 500px;
   margin: 0;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.75;
 }
 
@@ -300,9 +300,9 @@ h1 span {
 }
 
 .impact-stat span {
-  max-width: 125px;
+  max-width: 150px;
   color: #747d74;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -359,7 +359,7 @@ h1 span {
   top: 23px;
   left: 24px;
   color: #87917f;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.14em;
 }
@@ -388,13 +388,13 @@ h1 span {
 
 .workflow-node strong {
   color: #354034;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .workflow-node small {
   color: #828c7c;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.4;
 }
 
@@ -464,6 +464,7 @@ h1 span {
 }
 
 .work-card-personal {
+  grid-column: 1 / -1;
   background: #edf0e8;
 }
 
@@ -480,16 +481,16 @@ h1 span {
   min-height: 0;
   margin: 0 0 10px;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .work-highlights {
   margin: 0 0 15px;
   padding-left: 18px;
   color: #626b63;
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .work-highlights li + li {
@@ -501,8 +502,8 @@ h1 span {
 }
 
 .work-card .tag-list span {
-  padding: 6px 9px;
-  font-size: 10px;
+  padding: 7px 10px;
+  font-size: 12px;
 }
 
 .project-info {
@@ -544,7 +545,7 @@ h1 span {
   max-width: 520px;
   margin: 10px 0 14px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.75;
 }
 
@@ -555,11 +556,11 @@ h1 span {
 }
 
 .tag-list span {
-  padding: 7px 10px;
+  padding: 8px 11px;
   border: 1px solid #e4e6df;
   border-radius: 999px;
   color: #59615a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .about-section {
@@ -600,7 +601,7 @@ h1 span {
   max-width: 560px;
   margin: 0 0 15px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
@@ -633,14 +634,14 @@ h1 span {
 .experience-date {
   padding-top: 4px;
   color: #858c84;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 
 .experience-details h3 {
   margin: 0 0 6px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.03em;
 }
@@ -654,7 +655,7 @@ h1 span {
   max-width: 450px;
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -674,24 +675,33 @@ h1 span {
 }
 
 .skill-group {
-  min-height: 94px;
-  padding: 14px 15px;
+  min-height: 132px;
+  padding: 18px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
 .skill-group h3 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: #53614b;
-  font-size: 12px;
+  font-size: 17px;
   font-weight: 750;
 }
 
-.skill-group p {
-  margin: 0;
-  color: #6f7770;
-  font-size: 13px;
-  line-height: 1.7;
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chips span {
+  padding: 8px 12px;
+  border: 1px solid #dfe2d9;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #515c53;
+  font-size: 15px;
+  line-height: 1.3;
 }
 
 .credentials-section {
@@ -702,8 +712,8 @@ h1 span {
 }
 
 .credential-card {
-  min-height: 126px;
-  padding: 18px;
+  min-height: 158px;
+  padding: 22px;
   border: 1px solid #e2e2dc;
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.5);
@@ -716,7 +726,7 @@ h1 span {
 .credential-card h2 {
   margin: 10px 0 6px;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 400;
   letter-spacing: -0.04em;
 }
@@ -724,27 +734,53 @@ h1 span {
 .credential-card > p:last-child {
   margin: 0;
   color: #737b74;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.achievement-strip {
-  margin-top: 30px;
-  padding: 15px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.achievement-strip > p {
-  margin: 9px 0 0;
-  color: #6f7770;
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1.7;
 }
 
-.achievement-strip strong {
-  color: var(--ink);
+.achievements-section {
+  margin-top: 52px;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.achievement-card {
+  min-height: 170px;
+  padding: 20px;
+  border: 1px solid #e2e2dc;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.achievement-card strong {
+  color: #53614b;
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.achievement-card sup {
+  margin-left: 2px;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+
+.achievement-card h3 {
+  margin: 9px 0 6px;
+  font-size: 17px;
   font-weight: 700;
+}
+
+.achievement-card p {
+  margin: 0;
+  color: #6f7770;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .contact-section {
@@ -769,7 +805,7 @@ h1 span {
 .contact-section > div > p:not(.eyebrow) {
   margin: 0;
   color: #70786f;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -782,7 +818,7 @@ h1 span {
 
 .contact-links a {
   color: #344237;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -874,7 +910,7 @@ h1 span {
 
 .assistant-name {
   margin: 0 0 4px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
 }
 
@@ -884,7 +920,7 @@ h1 span {
   gap: 5px;
   margin: 0;
   color: #a5afa4;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .status-dot {
@@ -914,13 +950,13 @@ h1 span {
 
 .chat-intro .eyebrow {
   color: #aeb7a9;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .chat-intro h2 {
   margin: 9px 0 6px;
   font-family: var(--serif);
-  font-size: 31px;
+  font-size: 34px;
   font-weight: 400;
   letter-spacing: -0.055em;
 }
@@ -928,7 +964,7 @@ h1 span {
 .chat-intro > p:last-child {
   margin: 0;
   color: #abb3a9;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -979,7 +1015,7 @@ h1 span {
   border-radius: 2px 9px 9px;
   background: #2a342d;
   color: #e3e8dd;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -996,7 +1032,7 @@ h1 span {
   display: block;
   margin: 6px 0 0 2px;
   color: #8e998d;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.09em;
 }
 
@@ -1049,7 +1085,7 @@ h1 span {
   background: transparent;
   color: #cad3c6;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
   text-align: left;
   transition: border-color 160ms ease, color 160ms ease;
 }
@@ -1088,7 +1124,7 @@ h1 span {
   outline: 0;
   background: transparent;
   color: #f4f5ef;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -1132,7 +1168,7 @@ h1 span {
 .chat-footnote {
   margin: 10px 0 14px;
   color: #879287;
-  font-size: 9px;
+  font-size: 11px;
   text-align: center;
 }
 
@@ -1142,7 +1178,7 @@ h1 span {
   margin-top: 16px;
   border-top: 1px solid var(--line);
   color: #818981;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .footer-brand {
@@ -1193,8 +1229,8 @@ h1 span {
   }
 
   .hero-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(310px, 0.88fr);
-    gap: 35px;
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
 
   h1 {
@@ -1202,7 +1238,17 @@ h1 span {
   }
 
   .chat-panel {
+    position: relative;
+    top: auto;
     min-height: 620px;
+  }
+
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .achievement-card:last-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1309,12 +1355,18 @@ h1 span {
 
   .work-grid,
   .skills-grid,
-  .credentials-section {
+  .credentials-section,
+  .achievement-grid {
     grid-template-columns: 1fr;
   }
 
-  .work-card {
+  .work-card,
+  .achievement-card {
     min-height: 0;
+  }
+
+  .achievement-card:last-child {
+    grid-column: auto;
   }
 
   .project-info {
