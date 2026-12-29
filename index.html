@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-git push -u origin main      content="Meet Harsh Asnani, Senior Software Engineer at UKG. Explore his work in platform engineering, AI systems, and cloud infrastructure."
+      content="Meet Harsh Asnani, Senior Software Engineer at UKG. Explore his work in platform engineering, AI systems, cloud infrastructure, and developer tooling."
     />
     <meta name="theme-color" content="#f4f3ef" />
     <title>Harsh Asnani — Senior Software Engineer</title>
@@ -62,6 +62,20 @@ git push -u origin main      content="Meet Harsh Asnani, Senior Software Enginee
                 <span class="note-line"></span>
                 <span>Platform engineering · AI systems · Cloud</span>
               </div>
+              <div class="impact-strip" aria-label="Selected career impact">
+                <div class="impact-stat">
+                  <strong>80+</strong>
+                  <span>engineering teams supported</span>
+                </div>
+                <div class="impact-stat">
+                  <strong>90%</strong>
+                  <span>deployment time reduced</span>
+                </div>
+                <div class="impact-stat">
+                  <strong>70%</strong>
+                  <span>backup costs reduced</span>
+                </div>
+              </div>
             </div>
 
             <section class="featured-work" id="work" aria-labelledby="work-title">
@@ -70,7 +84,7 @@ git push -u origin main      content="Meet Harsh Asnani, Senior Software Enginee
                   <p class="eyebrow">SELECTED WORK · UKG</p>
                   <h2 id="work-title">Making engineering workflows smarter and safer.</h2>
                 </div>
-                <span class="project-count">01 / 04</span>
+                <span class="project-count">01 / 06</span>
               </div>
 
               <article class="project-card">
@@ -100,45 +114,66 @@ git push -u origin main      content="Meet Harsh Asnani, Senior Software Enginee
                 <div class="project-info">
                   <div class="project-title-row">
                     <div>
-                      <p class="project-kicker">AI · DEVELOPER EXPERIENCE</p>
-                      <h3>AI-powered engineering workflows</h3>
+                      <p class="project-kicker">PLATFORM ENGINEERING · UKG</p>
+                      <h3>Self-Service Developer Portal</h3>
                     </div>
                     <span class="project-arrow" aria-hidden="true">✳</span>
                   </div>
                   <p>
-                    At UKG, I connect LLM agents with everyday engineering
-                    workflows—from code review to guarded incident automation,
-                    with safety checks and human escalation built in.
+                    Re-architected an internal developer portal from a monolith
+                    into Java and Spring Boot microservices, supporting 80+
+                    engineering teams across multi-region deployments.
                   </p>
                   <div class="tag-list" aria-label="Technologies">
-                    <span>MCP</span><span>Claude Code</span><span>GitHub Actions</span><span>LLM workflows</span>
+                    <span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>Microservices</span>
                   </div>
                 </div>
               </article>
 
               <div class="work-grid">
                 <article class="work-card">
-                  <p class="project-kicker">PLATFORM ENGINEERING · UKG</p>
-                  <h3>Internal developer platform</h3>
-                  <p>Modernized developer tooling and automated service workflows for engineering teams.</p>
-                  <div class="tag-list"><span>Java</span><span>Spring Boot</span><span>Microservices</span></div>
+                  <p class="project-kicker">AI DEVELOPER TOOLING · UKG</p>
+                  <h3>MCP & AI-powered code review</h3>
+                  <p>Connected Claude Code and LLM agents to platform operations through a centralized MCP server, reducing operational overhead by 80%.</p>
+                  <ul class="work-highlights">
+                    <li>Built an LLM-powered PR review workflow with static-analysis and engineering best-practice checks.</li>
+                  </ul>
+                  <div class="tag-list"><span>MCP</span><span>Claude Code</span><span>LLM workflows</span></div>
                 </article>
                 <article class="work-card">
-                  <p class="project-kicker">RELIABILITY · UKG</p>
-                  <h3>Resilience & incident response</h3>
-                  <p>Improved recovery readiness and operational visibility with backup and incident automation.</p>
+                  <p class="project-kicker">AI OPERATIONS · UKG</p>
+                  <h3>Incident automation</h3>
+                  <p>Created a guarded PagerDuty workflow using GitHub Actions, Teams, and AI-generated incident summaries.</p>
+                  <ul class="work-highlights">
+                    <li>Automatically resolved 90% of alerts across services and escalated actionable incidents to on-call engineers.</li>
+                  </ul>
+                  <div class="tag-list"><span>PagerDuty</span><span>GitHub Actions</span><span>AI agents</span></div>
+                </article>
+                <article class="work-card">
+                  <p class="project-kicker">RELIABILITY ENGINEERING · UKG</p>
+                  <h3>Database recovery & observability</h3>
+                  <p>Designed point-in-time and incremental backup strategies for MySQL and MongoDB, reducing backup costs by 70%.</p>
+                  <ul class="work-highlights">
+                    <li>Built a Grafana dashboard on Prometheus metrics to monitor backup health.</li>
+                  </ul>
                   <div class="tag-list"><span>MySQL</span><span>MongoDB</span><span>Prometheus</span><span>Grafana</span></div>
                 </article>
                 <article class="work-card">
                   <p class="project-kicker">PRODUCT ANALYTICS · INFO EDGE</p>
                   <h3>User intent insights</h3>
-                  <p>Used behavioral data and SQL to support product experiments and improve tracking quality.</p>
+                  <p>Analyzed behavioral data for 100K+ daily users with PostgreSQL to support product experiments.</p>
+                  <ul class="work-highlights">
+                    <li>Mapped user-intent signals across categories and helped identify tracking inconsistencies.</li>
+                  </ul>
                   <div class="tag-list"><span>PostgreSQL</span><span>SQL</span><span>Analytics</span></div>
                 </article>
                 <article class="work-card work-card-personal">
                   <p class="project-kicker">PERSONAL PROJECT · AI</p>
                   <h3>HireMeAI</h3>
-                  <p>A resume-aware assistant that lets recruiters ask questions and get grounded answers.</p>
+                  <p>Built a recruiter-facing chatbot that parses a resume and answers candidate questions using resume-grounded AI.</p>
+                  <ul class="work-highlights">
+                    <li>Created the FastAPI chat endpoint and responsive portfolio interface.</li>
+                  </ul>
                   <div class="tag-list"><span>Python</span><span>FastAPI</span><span>Groq</span></div>
                 </article>
               </div>
@@ -171,7 +206,7 @@ git push -u origin main      content="Meet Harsh Asnani, Senior Software Enginee
                 <div class="experience-date">NOV 2024 — PRESENT</div>
                 <div class="experience-details">
                   <h3>Software Engineer <span>@ UKG</span></h3>
-                  <p>Platform engineering, distributed services, AI developer tooling, and operational automation.</p>
+                  <p>Building internal developer platforms, distributed services, AI-powered developer tools, and safer operational automation.</p>
                 </div>
                 <span class="experience-marker" aria-hidden="true"></span>
               </article>
@@ -179,7 +214,7 @@ git push -u origin main      content="Meet Harsh Asnani, Senior Software Enginee
                 <div class="experience-date">FEB 2024 — OCT 2024</div>
                 <div class="experience-details">
                   <h3>Analyst Intern <span>@ Info Edge</span></h3>
-                  <p>Analyzed user behavior and product experiments using SQL and PostgreSQL.</p>
+                  <p>Analyzed product behavior for 100K+ daily users, built graph-based user-intent visualizations, and supported experiment analysis with SQL/PostgreSQL.</p>
                 </div>
                 <span class="experience-marker" aria-hidden="true"></span>
               </article>
