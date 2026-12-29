@@ -143,6 +143,33 @@ textarea:focus-visible {
   background: white;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid #cdd0c8;
+  border-radius: 999px;
+  background: transparent;
+  color: #414b45;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+  background: rgba(25, 33, 31, 0.04);
+}
+
+.theme-toggle-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
 .top-cta svg,
 .button svg {
   width: 15px;
@@ -1313,6 +1340,16 @@ h1 span {
     font-size: 14px;
   }
 
+  .theme-toggle {
+    width: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+
   .hero-actions {
     gap: 15px;
   }
@@ -1409,4 +1446,138 @@ h1 span {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #151b17;
+  --ink: #ecf1eb;
+  --muted: #b1bbb1;
+  --line: #374239;
+  --green-dark: #bce879;
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(39, 52, 42, 0.8), transparent 31rem),
+    var(--paper);
+}
+
+:root[data-theme="dark"] .main-nav,
+:root[data-theme="dark"] .hero-note,
+:root[data-theme="dark"] .impact-stat span,
+:root[data-theme="dark"] .project-count,
+:root[data-theme="dark"] .workflow-caption,
+:root[data-theme="dark"] .section-label,
+:root[data-theme="dark"] .experience-date,
+:root[data-theme="dark"] .experience-details h3 span,
+:root[data-theme="dark"] .project-kicker,
+:root[data-theme="dark"] .credential-card > p:last-child,
+:root[data-theme="dark"] .footer,
+:root[data-theme="dark"] .text-link {
+  color: #b6c0b6;
+}
+
+:root[data-theme="dark"] .eyebrow {
+  color: #aab6a8;
+}
+
+:root[data-theme="dark"] h1 span {
+  color: #a8b4a3;
+}
+
+:root[data-theme="dark"] .brand-mark,
+:root[data-theme="dark"] .contact-mark {
+  background: var(--green);
+  color: #19211f;
+}
+
+:root[data-theme="dark"] .top-cta,
+:root[data-theme="dark"] .theme-toggle {
+  border-color: #48554a;
+  color: #e1e8df;
+}
+
+:root[data-theme="dark"] .top-cta:hover,
+:root[data-theme="dark"] .theme-toggle:hover {
+  border-color: #9ba995;
+  background: #263129;
+}
+
+:root[data-theme="dark"] .button-dark {
+  background: var(--green);
+  color: #19211f;
+}
+
+:root[data-theme="dark"] .button-dark:hover {
+  background: #d7ff8a;
+}
+
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .work-card,
+:root[data-theme="dark"] .credential-card,
+:root[data-theme="dark"] .achievement-card {
+  border-color: #38453b;
+  background: #1d251f;
+}
+
+:root[data-theme="dark"] .work-card-personal,
+:root[data-theme="dark"] .credential-card-accent,
+:root[data-theme="dark"] .contact-section {
+  background: #27342a;
+}
+
+:root[data-theme="dark"] .project-art {
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(79, 103, 62, 0.55), transparent 45%),
+    #202923;
+}
+
+:root[data-theme="dark"] .workflow-node {
+  border-color: #455246;
+  background: #29332c;
+}
+
+:root[data-theme="dark"] .workflow-node strong {
+  color: #edf2eb;
+}
+
+:root[data-theme="dark"] .workflow-node small,
+:root[data-theme="dark"] .work-highlights {
+  color: #b8c2b8;
+}
+
+:root[data-theme="dark"] .workflow-index,
+:root[data-theme="dark"] .workflow-check {
+  background: #3a4b35;
+  color: #d0f09f;
+}
+
+:root[data-theme="dark"] .project-arrow,
+:root[data-theme="dark"] .tag-list span,
+:root[data-theme="dark"] .skill-chips span {
+  border-color: #424e43;
+  color: #c4cec3;
+}
+
+:root[data-theme="dark"] .tag-list span,
+:root[data-theme="dark"] .skill-chips span {
+  background: #202923;
+}
+
+:root[data-theme="dark"] .skill-group h3,
+:root[data-theme="dark"] .achievement-card strong {
+  color: var(--green);
+}
+
+:root[data-theme="dark"] .achievement-card p,
+:root[data-theme="dark"] .contact-section > div > p:not(.eyebrow),
+:root[data-theme="dark"] .contact-links a {
+  color: #bdc7bc;
+}
+
+:root[data-theme="dark"] .contact-links a:hover,
+:root[data-theme="dark"] .main-nav a:hover,
+:root[data-theme="dark"] .text-link:hover {
+  color: var(--green);
 }

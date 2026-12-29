@@ -9,8 +9,8 @@
     />
     <meta name="theme-color" content="#f4f3ef" />
     <title>Harsh Asnani — Senior Software Engineer</title>
-    <link rel="stylesheet" href="styles.css?v=chat-scroll-fix" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=dark-mode" />
+    <script src="script.js?v=dark-mode" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -25,6 +25,17 @@
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Switch to dark mode"
+        >
+          <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span class="theme-toggle-label" id="theme-toggle-label">Dark mode</span>
+        </button>
         <a class="top-cta" href="#chat-panel">
           <span>Ask my AI</span>
           <svg viewBox="0 0 20 20" aria-hidden="true">

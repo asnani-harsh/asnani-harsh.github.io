@@ -1,5 +1,40 @@
 const API_BASE_URL = (window.PORTFOLIO_API_URL || "https://harsh-asnani-portfolio-backend.onrender.com").replace(/\/+$/, "");
 
+const themeToggle = document.querySelector("#theme-toggle");
+const themeToggleLabel = document.querySelector("#theme-toggle-label");
+const themeToggleIcon = document.querySelector("#theme-toggle-icon");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+let savedTheme = null;
+
+try {
+  savedTheme = localStorage.getItem("portfolio-theme");
+} catch (error) {
+  console.warn("Could not read the saved theme preference:", error);
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  themeToggle.title = `Switch to ${isDark ? "light" : "dark"} mode`;
+  themeToggleLabel.textContent = isDark ? "Light mode" : "Dark mode";
+  themeToggleIcon.textContent = isDark ? "☀" : "☾";
+  themeColorMeta.content = isDark ? "#151b17" : "#f4f3ef";
+}
+
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("portfolio-theme", nextTheme);
+  } catch (error) {
+    console.warn("Could not save the theme preference:", error);
+  }
+  applyTheme(nextTheme);
+});
+
 const chatPanel = document.querySelector("#chat-panel");
 const chatForm = document.querySelector("#chat-form");
 const chatInput = document.querySelector("#chat-input");
